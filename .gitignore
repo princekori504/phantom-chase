@@ -1,0 +1,20 @@
+# Python byte-compiled / caches
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Local game save data (high score, coins, unlocked items)
+phantom_chase_save.json
+
+# Local runtime / tool hooks
+.github/modernize/
+
+# OS & editor junk
+Thumbs.db
+.DS_Store
+*.log

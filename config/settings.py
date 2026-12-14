@@ -1,0 +1,60 @@
+"""Game configuration constants: display, colors, physics, states, and tuning."""
+
+import os
+
+BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+# Display
+WIDTH, HEIGHT = 1280, 720
+FPS = 60
+CAPTION = "∞ PHANTOM CHASE: Infinite Runner"
+
+# Colors
+VOID = (8, 8, 18)
+NEON_CYAN = (0, 255, 255)
+NEON_PINK = (255, 0, 128)
+NEON_PURPLE = (180, 0, 255)
+NEON_GREEN = (0, 255, 100)
+NEON_YELLOW = (255, 255, 0)
+NEON_RED = (255, 50, 50)
+NEON_ORANGE = (255, 100, 0)
+NEON_BLUE = (0, 120, 255)
+WHITE = (255, 255, 255)
+BLACK = (0, 0, 0)
+DARK_GRID = (18, 18, 35)
+PLATFORM_TOP = (90, 90, 110)
+PLATFORM_SIDE = (55, 55, 75)
+MENU_BG = (12, 12, 25)
+
+# World & Physics
+CHUNK_WIDTH = 800
+GRAVITY = 0.8
+BASE_SCROLL_SPEED = 3.5
+PLAYER_JUMP_POWER = -15
+SPAWN_X = 300
+SPAWN_Y = HEIGHT - 150
+GROUND_Y = HEIGHT - 100
+
+# Game States
+STATE_MENU = 0
+STATE_PLAYING = 1
+STATE_PAUSED = 2
+STATE_SHOP = 3
+STATE_GAME_OVER = 4
+STATE_CONTINUE = 5
+STATE_COUNTDOWN = 6
+STATE_BOOT_SCREEN = 7
+STATE_GUIDE = 8
+
+# Continue & Ability Tuning
+CONTINUE_COST = 100
+CONTINUE_TIMER_SECONDS = 10
+MAX_CONTINUES = 2
+
+COYOTE_FRAMES = 6
+JUMP_BUFFER_FRAMES = 6
+DASH_DURATION = 12
+DASH_COOLDOWN = 120
+FIREBALL_COOLDOWN_MAX = 150
+
+SAVE_FILE = os.path.join(BASE_DIR, "phantom_chase_save.json")
