@@ -182,6 +182,9 @@ class Game:
         self.screen.set_clip(None)
         self.sound.play_music('menu')
 
+    def get_max_continues(self):
+        return MAX_CONTINUES + self.owned_abilities.get('revival_potion', 0)
+
     def _delete_save(self):
         delete_save()
 
@@ -307,6 +310,12 @@ class Game:
                     elif min_overlap == overlap_right and self.player.vx < 0:
                         self.player.world_x = obs_r.right + self.player.width // 2
                         self.player.vx = 0
+                elif not self.player.on_ground and self.player.vy >= 0:
+                    ground_probe = pygame.Rect(pr.x, pr.bottom, pr.width, 1)
+                    if ground_probe.colliderect(obs_r):
+                        self.player.y = obs_r.top
+                        self.player.vy = 0
+                        self.player.on_ground = True
             elif obs.otype == 'hazard':
                 if pr.colliderect(obs_r) and self.player.invincible == 0:
                     if self.player.shield_timer <= 0:
@@ -334,7 +343,7 @@ class Game:
         if self.player.health <= 0:
             self.sound.play('death')
             avail = self.total_coins + self.player.coins
-            if self.continues_used < MAX_CONTINUES and avail >= CONTINUE_COST:
+            if self.continues_used < self.get_max_continues() and avail >= CONTINUE_COST:
                 self.state = STATE_CONTINUE
                 self.continue_start_time = time.time()
                 self.continue_timer = CONTINUE_TIMER_SECONDS

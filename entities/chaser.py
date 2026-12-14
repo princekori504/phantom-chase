@@ -72,16 +72,17 @@ class ChaserEnemy:
         dy = player.y - self.y
         return math.hypot(dx, dy), dx, dy
 
-    def _activate_ability(self, difficulty, allow_activation=True):
-        """Cycle-based ability activation with uniform timing."""
+    def _activate_ability(self, difficulty, allow_activation=True, force=False, tick=True):
+        """Cycle-based (or Q-triggered) ability activation."""
         self.ability_cycle_interval = max(240, 480 - int(difficulty * 30))
-        self.ability_cycle_timer += 1
+        if tick:
+            self.ability_cycle_timer += 1
 
         if not allow_activation:
             return
         if self.ability_cooldown > 0 or self.stunned > 0 or self.current_ability is not None:
             return
-        if self.ability_cycle_timer < self.ability_cycle_interval:
+        if not force and self.ability_cycle_timer < self.ability_cycle_interval:
             return
 
         self.ability_cycle_timer = 0
@@ -224,6 +225,8 @@ class ChaserEnemy:
                 elif self._q_action == 'jump' and self.on_ground:
                     self.vy = self.jump_power
                     self.on_ground = False
+                elif self._q_action == 'use_ability':
+                    self._activate_ability(difficulty, allow_activation=grace < 0.3, force=True, tick=False)
 
                 if self.on_ground and dy < -40:
                     self.vy = self.jump_power

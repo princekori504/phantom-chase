@@ -503,7 +503,7 @@ def draw_continue_screen(game, screen):
     cost_surf = game.font.render(cost_text, True, NEON_YELLOW)
     screen.blit(cost_surf, (cx - cost_surf.get_width() // 2, bar_y + 25))
 
-    rem_text = f"Continues left: {max(0, MAX_CONTINUES - game.continues_used - 1)} after this"
+    rem_text = f"Continues left: {max(0, game.get_max_continues() - game.continues_used - 1)} after this"
     rem_surf = game.font_sm.render(rem_text, True, (150, 150, 170))
     screen.blit(rem_surf, (cx - rem_surf.get_width() // 2, bar_y + 58))
 

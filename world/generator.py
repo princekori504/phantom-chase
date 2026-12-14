@@ -146,8 +146,8 @@ class InfiniteWorldGenerator:
             self.generate_chunk(cid)
         cull_x = cam_x - WIDTH
         self.platforms = [p for p in self.platforms if p.x + p.width > cull_x]
-        self.coins = [c for c in self.coins if c.x > cull_x or c.collected]
-        self.powerups = [p for p in self.powerups if p.x > cull_x or p.collected]
+        self.coins = [c for c in self.coins if c.x > cull_x and not c.collected]
+        self.powerups = [p for p in self.powerups if p.x > cull_x and not p.collected]
         self.obstacles = [o for o in self.obstacles if o.x + o.width > cull_x and o.active]
         self.generated_chunks = {c for c in self.generated_chunks if c * CHUNK_WIDTH + CHUNK_WIDTH > cull_x}
 

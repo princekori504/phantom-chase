@@ -13,9 +13,10 @@ class Camera:
         self.shake = 0.0
 
     def update(self, player_x, scroll_speed):
+        old_x = self.x
         target = player_x - SPAWN_X
         self.x += (target - self.x) * 0.12
-        self.x = max(self.x, self.x)  # never go back
+        self.x = max(old_x, self.x)  # never go back
         self.shake *= 0.85
         if self.shake < 0.5:
             self.shake = 0

@@ -54,6 +54,7 @@ class Player:
         self.jumps_left = 1
         self.coyote_timer = 0
         self.jump_buffer = 0
+        self._prev_jump_pressed = False
         self.prev_on_ground = False
         self.anim_time = 0.0
         self.land_squash = 0
@@ -109,9 +110,11 @@ class Player:
         elif self.coyote_timer > 0:
             self.coyote_timer -= 1
 
-        # Jump buffer
+        # Jump buffer (fill only on a new press so holding Space doesn't consume double jump)
         jump_pressed = keys[pygame.K_SPACE] or keys[pygame.K_w] or keys[pygame.K_UP]
-        if jump_pressed:
+        just_pressed = jump_pressed and not self._prev_jump_pressed
+        self._prev_jump_pressed = bool(jump_pressed)
+        if just_pressed:
             self.jump_buffer = JUMP_BUFFER_FRAMES
         elif self.jump_buffer > 0:
             self.jump_buffer -= 1
@@ -193,6 +196,18 @@ class Player:
                         step_dx = 0
 
                     pr = self.get_rect()
+
+        # Check 1 px below feet so standing still does not flicker on_ground
+        if not self.on_ground and self.vy >= 0:
+            pr = self.get_rect()
+            ground_probe = pygame.Rect(pr.x, pr.bottom, pr.width, 1)
+            for plat in platforms:
+                plr = plat.get_rect()
+                if ground_probe.colliderect(plr):
+                    self.y = plr.top
+                    self.vy = 0
+                    self.on_ground = True
+                    break
 
         self.distance = self.world_x - SPAWN_X
 
